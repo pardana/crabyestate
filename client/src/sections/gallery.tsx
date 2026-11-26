@@ -1,5 +1,4 @@
 import { useEffect, useRef } from "react";
-import customAPI from "../configs/axios";
 import { useQuery } from "@tanstack/react-query";
 import { getProperties } from "../services/propertyService";
 
@@ -13,7 +12,7 @@ export function Gallery() {
       getProperties({
         page: 1,
         limit: 6,
-        sortBy: "created_at",
+        sortBy: "createdAt",
         sortOrder: "desc",
       }),
   });

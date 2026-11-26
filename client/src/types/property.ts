@@ -42,8 +42,8 @@ export interface Property {
   agent_id: string;
   agent?: Agent;
 
-  created_at: string;
-  updated_at: string;
+  createdAt: string;
+  updatedAt: string;
 }
 
 export interface PropertyResponse {
