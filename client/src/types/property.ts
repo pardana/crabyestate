@@ -48,6 +48,7 @@ export interface Property {
 
 export interface PropertyResponse {
   status: boolean;
+  message: string;
   pagination: {
     page: number;
     limit: number;
