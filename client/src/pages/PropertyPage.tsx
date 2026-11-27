@@ -3,6 +3,8 @@ import { getProperties } from "../services/propertyService";
 import { Link } from "react-router";
 import { BathIcon, BedDouble } from "lucide-react";
 import { formatRupiah } from "../utils/format";
+import ErrorPage from "./ErrorPage";
+import Loading from "../components/loading";
 
 const PropertyPage = () => {
   const { data, isLoading, isError } = useQuery({
@@ -17,6 +19,20 @@ const PropertyPage = () => {
   });
 
   const properties = data?.data || [];
+
+  if (isLoading) {
+    return <Loading />;
+  }
+
+  if (isError) {
+    return (
+      <ErrorPage
+        statusCode={500}
+        statusTitle="Something went wrong"
+        statusDescription="We're sorry, but something went wrong while loading the property list."
+      />
+    );
+  }
 
   return (
     <main className="bg-slate-50">
