@@ -18,7 +18,6 @@ export function Gallery() {
   });
 
   const properties = data?.data || [];
-  console.log("Gallery properties:", properties);
 
   useEffect(() => {
     const container = containerRef.current;
