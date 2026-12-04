@@ -1,5 +1,5 @@
 import customAPI from "../configs/axios";
-import { PropertyResponse } from "../types/property";
+import { DetailPropertyResponse, PropertyResponse } from "../types/property";
 
 export interface PropertyParams {
   search?: string;
@@ -24,5 +24,14 @@ export const getProperties = async (
     params,
   });
 
+  return response.data;
+};
+
+export const getDetailProperty = async (
+  id: string,
+): Promise<DetailPropertyResponse> => {
+  const response = await customAPI.get<DetailPropertyResponse>(
+    `/property/${id}`,
+  );
   return response.data;
 };

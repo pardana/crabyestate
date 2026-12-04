@@ -59,3 +59,9 @@ export interface PropertyResponse {
   };
   data: Property[];
 }
+
+export interface DetailPropertyResponse {
+  status: boolean;
+  message: string;
+  data: Property;
+}
