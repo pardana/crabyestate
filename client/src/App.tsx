@@ -3,6 +3,7 @@ import HomePage from "./pages/HomePage";
 import AboutPage from "./pages/AboutPage";
 import PropertyPage from "./pages/PropertyPage";
 import PublicLayout from "./layouts/PublicLayout";
+import DetailPropertyPage from "./pages/DetailPropertyPage";
 
 function App() {
   return (
@@ -12,6 +13,7 @@ function App() {
           <Route index element={<HomePage />} />
           <Route path="/about" element={<AboutPage />} />
           <Route path="/property" element={<PropertyPage />} />
+          <Route path="/property/:id" element={<DetailPropertyPage />} />
         </Route>
       </Routes>
     </BrowserRouter>
