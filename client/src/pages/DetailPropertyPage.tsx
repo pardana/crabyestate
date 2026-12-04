@@ -13,6 +13,7 @@ import {
   MapPin,
   UserIcon,
 } from "lucide-react";
+import { MapContainer, Marker, Popup, TileLayer } from "react-leaflet";
 
 const DetailPropertyPage = () => {
   const { id } = useParams();
@@ -88,7 +89,6 @@ const DetailPropertyPage = () => {
                   )}
                 </div>
               </div>
-
               <h1 className="text-xl font-semibold">{property.title}</h1>
               <h2 className="font-medium text-blue-500">
                 {formatRupiah(property.price)}
@@ -142,6 +142,37 @@ const DetailPropertyPage = () => {
                   </div>
                 ))}
               </div>
+
+              {/* Map */}
+              <MapContainer
+                center={[
+                  property.location.coordinates[1],
+                  property.location.coordinates[0],
+                ]}
+                zoom={15}
+                scrollWheelZoom={false}
+                className="h-100 w-full rounded-md mt-5"
+              >
+                <TileLayer
+                  attribution='&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+                  url="https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png"
+                />
+                <Marker
+                  position={[
+                    property.location.coordinates[1],
+                    property.location.coordinates[0],
+                  ]}
+                >
+                  <Popup>
+                    <div className="min-w-45">
+                      <h3 className="font-bold">{property.title}</h3>
+                      <p className="text-sm">
+                        {property.location.address}, {property.location.state}
+                      </p>
+                    </div>
+                  </Popup>
+                </Marker>
+              </MapContainer>
 
               {/* Agent User */}
               <div className="flex my-5">
