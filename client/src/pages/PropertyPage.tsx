@@ -20,7 +20,6 @@ const PropertyPage = () => {
   const [listingType, setListingType] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
-  const [sortBy, setSortBy] = useState("createdAt");
 
   const { data, isLoading, isError } = useQuery({
     queryKey: [
@@ -33,7 +32,6 @@ const PropertyPage = () => {
         listingType,
         minPrice,
         maxPrice,
-        sortBy,
       },
     ],
     queryFn: () =>
@@ -46,7 +44,6 @@ const PropertyPage = () => {
         listing_type: listingType || undefined,
         minPrice: minPrice ? Number(minPrice) : undefined,
         maxPrice: maxPrice ? Number(maxPrice) : undefined,
-        sortBy: sortBy || undefined,
       }),
   });
 
