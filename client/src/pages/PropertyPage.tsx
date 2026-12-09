@@ -5,20 +5,48 @@ import { BathIcon, BedDouble } from "lucide-react";
 import { formatRupiah } from "../utils/format";
 import ErrorPage from "./ErrorPage";
 import Loading from "../components/loading";
+import { useState } from "react";
 
 const PropertyPage = () => {
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(6);
+  const [search, setSearch] = useState("");
+  const [propertyType, setPropertyType] = useState("");
+  const [listingType, setListingType] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [sortBy, setSortBy] = useState("createdAt");
+
   const { data, isLoading, isError } = useQuery({
-    queryKey: ["PropertyList"],
+    queryKey: [
+      "PropertyList",
+      {
+        page,
+        limit,
+        search,
+        propertyType,
+        listingType,
+        minPrice,
+        maxPrice,
+        sortBy,
+      },
+    ],
     queryFn: () =>
       getProperties({
-        page: 1,
-        limit: 6,
-        sortBy: "createdAt",
-        sortOrder: "desc",
+        page,
+        limit,
+        status: "ACTIVE",
+        search: search || undefined,
+        property_type: propertyType || undefined,
+        listing_type: listingType || undefined,
+        minPrice: minPrice ? Number(minPrice) : undefined,
+        maxPrice: maxPrice ? Number(maxPrice) : undefined,
+        sortBy: sortBy || undefined,
       }),
   });
 
   const properties = data?.data || [];
+  const pagination = data?.pagination;
 
   if (isLoading) {
     return <Loading />;
@@ -37,6 +65,118 @@ const PropertyPage = () => {
   return (
     <main className="bg-slate-50">
       <div className="min-h-screen pt-32 max-w-5xl mx-auto">
+        {/* FILTER dan SEARCH */}
+        <div className="mb-4 rounded-lg sm:px-4 bg-white p-5 shadow-sm">
+          <div className="grid gap-4 md:grid-cols-2">
+            <div className="w-full col-span-2">
+              <label className="text-black/70" htmlFor="name">
+                Search
+              </label>
+              <input
+                className="h-12 p-2 mt-2 w-full border border-gray-500/30 rounded outline-none focus:border-indigo-300"
+                type="text"
+                placeholder="Search by title"
+                value={search}
+                onChange={(e) => {
+                  setSearch(e.target.value);
+                  setPage(1);
+                }}
+              />
+            </div>
+
+            <div className="w-full col-span-1">
+              <label className="text-black/70" htmlFor="name">
+                Property Type
+              </label>
+              <select
+                className="h-12 p-2 mt-2 w-full border border-gray-500/30 rounded outline-none focus:border-indigo-300"
+                onChange={(e) => {
+                  setPropertyType(e.target.value);
+                  setPage(1);
+                }}
+                value={propertyType}
+              >
+                <option value="">All</option>
+                <option value="HOUSE">House</option>
+                <option value="APARTMENT">Apartment</option>
+                <option value="SHOPHOUSE">Shop House</option>
+              </select>
+            </div>
+
+            <div className="w-full col-span-1">
+              <label className="text-black/70" htmlFor="name">
+                Listing Type
+              </label>
+              <select
+                className="h-12 p-2 mt-2 w-full border border-gray-500/30 rounded outline-none focus:border-indigo-300"
+                onChange={(e) => {
+                  setListingType(e.target.value);
+                  setPage(1);
+                }}
+                value={listingType}
+              >
+                <option value="">All</option>
+                <option value="SELL">For Sale</option>
+                <option value="RENT">For Rent</option>
+              </select>
+            </div>
+
+            <div className="w-full col-span-1">
+              <label className="text-black/70" htmlFor="name">
+                Min Price
+              </label>
+              <input
+                className="h-12 p-2 mt-2 w-full border border-gray-500/30 rounded outline-none focus:border-indigo-300"
+                type="number"
+                placeholder="Search by Min Price"
+                value={minPrice}
+                onChange={(e) => {
+                  setMinPrice(e.target.value);
+                  setPage(1);
+                }}
+              />
+            </div>
+
+            <div className="w-full col-span-1">
+              <label className="text-black/70" htmlFor="name">
+                Max Price
+              </label>
+              <input
+                className="h-12 p-2 mt-2 w-full border border-gray-500/30 rounded outline-none focus:border-indigo-300"
+                type="number"
+                placeholder="Search by Max Price"
+                value={maxPrice}
+                onChange={(e) => {
+                  setMaxPrice(e.target.value);
+                  setPage(1);
+                }}
+              />
+            </div>
+
+            <div className="w-full col-span-1">
+              <label className="text-black/70" htmlFor="name">
+                Limit Data
+              </label>
+              <select
+                className="h-12 p-2 mt-2 w-full border border-gray-500/30 rounded outline-none focus:border-indigo-300"
+                onChange={(e) => {
+                  setLimit(Number(e.target.value));
+                  setPage(1);
+                }}
+                value={limit}
+              >
+                <option value="3">3 Properties</option>
+                <option value="6">6 Properties</option>
+                <option value="12">12 Properties</option>
+                <option value="24">24 Properties</option>
+                <option value="48">48 Properties</option>
+                <option value="96">96 Properties</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        {/* PROPERTY LIST DATA */}
         <section className="grid grid-cols-1 sm:px-3 md:grid-cols-2 lg:grid-cols-3 gap-6 pb-12">
           {properties.map((item) => (
             <Link
